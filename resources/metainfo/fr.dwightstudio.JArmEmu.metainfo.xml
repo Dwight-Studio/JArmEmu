@@ -2,7 +2,7 @@
 <component type="desktop-application">
     <id>fr.dwightstudio.JArmEmu</id>
     <name>JArmEmu</name>
-    <summary>Simple ARMv7 simulator written in Java, intended for educational purpose</summary>
+    <summary>Java ARMv7 simulator for teaching</summary>
     <developer id="fr.dwightstudio">
         <name>Dwight Studio</name>
     </developer>
@@ -13,7 +13,7 @@
     <url type="homepage">https://dwightstudio.fr/jarmemu</url>
     <url type="bugtracker">https://github.com/Dwight-Studio/JArmEmu/issues</url>
     <url type="vcs-browser">https://github.com/Dwight-Studio/JArmEmu</url>
-    <url type="help">http://discord.dwightstudio.fr</url>
+    <url type="help">https://discord.dwightstudio.fr</url>
     <recommends>
         <control>keyboard</control>
         <control>pointing</control>
@@ -22,6 +22,7 @@
         <display_length compare="ge">360</display_length>
     </requires>
     <description>
+        <p>**Simple ARMv7 simulator written in Java, intended for educational purpose**</p>
         <p>JArmEmu is a simple, user-friendly simulator that provides basic control and information about a simulated
             ARMv7 architecture.</p>
         <p>JArmEmu is powered by an ARMv7 interpreter built <em>Ex Nihilo</em> for this project, which provides real-time
@@ -52,30 +53,18 @@
     </provides>
     <screenshots>
         <screenshot type="default">
-            <caption>Editor: Primer Dark theme</caption>
-            <image type="source">https://static.dwightstudio.fr/v1/jarmemu/showcase/primer_dark.png</image>
+            <caption>Editing</caption>
+            <image type="source">https://static.dwightstudio.fr/v1/jarmemu/showcase/editing.png</image>
         </screenshot>
         <screenshot type="extra">
-            <caption>Editor: Primer Light theme</caption>
-            <image type="source">https://static.dwightstudio.fr/v1/jarmemu/showcase/primer_light.png</image>
-        </screenshot>
-        <screenshot type="extra">
-            <caption>Editor: Nord Dark theme</caption>
-            <image type="source">https://static.dwightstudio.fr/v1/jarmemu/showcase/nord_dark.png</image>
-        </screenshot>
-        <screenshot type="extra">
-            <caption>Editor: Nord Light theme</caption>
-            <image type="source">https://static.dwightstudio.fr/v1/jarmemu/showcase/nord_light.png</image>
-        </screenshot>
-        <screenshot type="extra">
-            <caption>Editor: Cupertino Dark theme</caption>
-            <image type="source">https://static.dwightstudio.fr/v1/jarmemu/showcase/cupertino_dark.png</image>
-        </screenshot>
-        <screenshot type="extra">
-            <caption>Editor: Cupertino Light theme</caption>
-            <image type="source">https://static.dwightstudio.fr/v1/jarmemu/showcase/cupertino_light.png</image>
+            <caption>Simulating</caption>
+            <image type="source">https://static.dwightstudio.fr/v1/jarmemu/showcase/simulating.png</image>
         </screenshot>
     </screenshots>
+    <branding>
+        <color type="primary" scheme_preference="light">#b1f9cf</color>
+        <color type="primary" scheme_preference="dark">#356047</color>
+    </branding>
     <releases>
         <release date="2026-12-09" version="1.1.8">
             <url type="details">https://github.com/Dwight-Studio/JArmEmu/releases/tag/v1.1.8</url>
