@@ -32,12 +32,14 @@ import fr.dwightstudio.jarmemu.base.gui.factory.JArmEmuLineFactory;
 import fr.dwightstudio.jarmemu.base.sim.SourceScanner;
 import fr.dwightstudio.jarmemu.base.util.FileUtils;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.geometry.Insets;
 import javafx.geometry.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
@@ -165,6 +167,17 @@ public class FileEditor {
         final Pattern whiteSpace = Pattern.compile("^\\s+");
 
         Nodes.addInputMap(codeArea, InputMap.consume(EventPattern.anyOf(EventPattern.keyPressed(KeyCode.TAB))));
+
+        // Collage en texte brut : le collage intégré de RichTextFX privilégie son format interne,
+        // qui échoue à être relu et bloque le collage.
+        Nodes.addInputMap(codeArea, InputMap.consume(
+                EventPattern.anyOf(
+                        EventPattern.keyPressed(KeyCode.V, KeyCombination.SHORTCUT_DOWN),
+                        EventPattern.keyPressed(KeyCode.INSERT, KeyCombination.SHIFT_DOWN),
+                        EventPattern.keyPressed(KeyCode.PASTE)
+                ),
+                event -> contextMenu.onPaste(new ActionEvent())
+        ));
 
         codeArea.setOnKeyPressed(this::handleKeyPressed);
 

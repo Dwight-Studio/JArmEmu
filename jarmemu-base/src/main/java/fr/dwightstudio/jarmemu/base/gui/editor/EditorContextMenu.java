@@ -120,7 +120,16 @@ public class EditorContextMenu extends ContextMenu {
     public void onPaste(ActionEvent event) {
         if (!editor.getCodeArea().isEditable()) return;
 
-        editor.getCodeArea().replaceSelection(Clipboard.getSystemClipboard().getString());
+        String text = Clipboard.getSystemClipboard().getString();
+        if (text == null) return;
+
+        if (text.equals(editor.getCodeArea().getSelectedText())) {
+            // Coller un texte sur lui-même : RichTextFX n'émet aucun changement de texte brut,
+            // la coloration ne serait pas recalculée. On se contente de placer le curseur comme après un collage.
+            editor.getCodeArea().moveTo(editor.getCodeArea().getSelection().getEnd());
+        } else {
+            editor.getCodeArea().replaceSelection(text);
+        }
     }
 
     public void onDelete(ActionEvent event) {
