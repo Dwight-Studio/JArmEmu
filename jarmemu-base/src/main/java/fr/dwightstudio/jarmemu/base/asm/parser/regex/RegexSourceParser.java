@@ -85,6 +85,29 @@ public class RegexSourceParser implements SourceParser {
      * @return the string without comments or trailing blanks
      */
     public static String prepare(@NotNull String line) {
-        return line.split("@")[0].strip();
+        int commentStart = findCommentStart(line);
+        return (commentStart == -1 ? line : line.substring(0, commentStart)).strip();
+    }
+
+    /**
+     * Find the first '@' that starts a comment, ignoring those inside string ("...") or character ('...') literals.
+     *
+     * @param line the line to search
+     * @return the index of the comment start, or -1 if the line has no comment
+     */
+    private static int findCommentStart(@NotNull String line) {
+        char openQuote = 0;
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+            if (openQuote != 0) {
+                if (c == '\\') i++;
+                else if (c == openQuote) openQuote = 0;
+            } else if (c == '"' || c == '\'') {
+                openQuote = c;
+            } else if (c == '@') {
+                return i;
+            }
+        }
+        return -1;
     }
 }

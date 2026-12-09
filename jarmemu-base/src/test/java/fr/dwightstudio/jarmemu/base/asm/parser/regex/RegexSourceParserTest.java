@@ -50,7 +50,7 @@ import java.util.logging.Logger;
 
 public class RegexSourceParserTest extends JArmEmuTest {
 
-    private static Logger logger = Logger.getLogger(RegexSourceParserTest.class.getSimpleName());
+    private static final Logger logger = Logger.getLogger(RegexSourceParserTest.class.getSimpleName());
 
     RegexSourceParser parser;
     StateContainer container;
@@ -82,7 +82,7 @@ public class RegexSourceParserTest extends JArmEmuTest {
         ins[1] = new ADDInstruction(new Modifier(Condition.AL, false, null, null), "R1", "R0", null, null);
         ins[2] = new ADCInstruction(new Modifier(Condition.CC, true, null, null), "R2", "R1", "R3", null);
 
-        test("/formatLines.s");
+        test("/parser/formatLines.s");
     }
 
     @Test
@@ -93,7 +93,7 @@ public class RegexSourceParserTest extends JArmEmuTest {
         ins[2] = new LDRInstruction(new Modifier(Condition.CC, false, null, null), "R1", "[R2]", null, null);
         ins[3] = new LDRInstruction(new Modifier(Condition.EQ, false, DataMode.B, null), "R1", "[R2]", null, null);
 
-        test("/normalLines.s");
+        test("/parser/normalLines.s");
     }
 
     @Test
@@ -103,7 +103,7 @@ public class RegexSourceParserTest extends JArmEmuTest {
         ins[1] = new SUBInstruction(new Modifier(Condition.AL, false, null, null), "r2", "r0", "r1", null);
         ins[2] = new SUBInstruction(new Modifier(Condition.AL, false, null, null), "r0", "r0", "r1", null);
 
-        test("/subLine.s");
+        test("/parser/subLine.s");
     }
 
     @Test
@@ -122,7 +122,7 @@ public class RegexSourceParserTest extends JArmEmuTest {
         ins[10] = new LDRInstruction(new Modifier(Condition.AL, false, null, null), "R1", "[R0]", "R1" , "LSL#2");
         ins[11] = new STRInstruction(new Modifier(Condition.AL, false, null, null), "fp", "[sp,#-4]!", null , null);
 
-        test("/multipleLines.s");
+        test("/parser/multipleLines.s");
     }
 
     @Test
@@ -145,6 +145,30 @@ public class RegexSourceParserTest extends JArmEmuTest {
         ins[14] = new LDRInstruction(new Modifier(Condition.AL, false, null, null), "R1", "=b", null, null);
         ins[15] = new ParsedSection(Section.END);
 
-        test("/directiveMultipleLines.s");
+        test("/parser/directiveMultipleLines.s");
+    }
+
+    @Test
+    public void TestReadCommentedLines() throws URISyntaxException, IOException, ASMException {
+        ins = new Object[4];
+        ins[0] = new ParsedSection(Section.TEXT);
+        ins[1] = new ADDInstruction(new Modifier(Condition.AL, false, null, null), "R1", "R0", null, null);
+        ins[2] = new ADCInstruction(new Modifier(Condition.CC, true, null, null), "R2", "R1", "R3", null);
+        ins[3] = new SUBInstruction(new Modifier(Condition.AL, false, null, null), "R2", "R3", null, null);
+
+        test("/parser/commentedLines.s");
+    }
+
+    @Test
+    public void TestReadAtInLiterals() throws URISyntaxException, IOException, ASMException {
+        ins = new Object[6];
+        ins[0] = new ParsedSection(Section.DATA);
+        ins[1] = new ASCIIDirective(Section.DATA, "\"a@b\"");
+        ins[2] = new ASCIZDirective(Section.DATA, "\"@\"");
+        ins[3] = new ByteDirective(Section.DATA, "'@'");
+        ins[4] = new ParsedSection(Section.TEXT);
+        ins[5] = new ADDInstruction(new Modifier(Condition.AL, false, null, null), "R1", "R0", null, null);
+
+        test("/parser/atInLiterals.s");
     }
 }
