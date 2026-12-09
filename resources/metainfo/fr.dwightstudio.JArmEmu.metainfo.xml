@@ -85,6 +85,8 @@
                 <ul>
                     <li>Fixed parser crash on lines containing only comment markers (resolved #44)</li>
                     <li>Fixed '@' inside string or character literals being treated as a comment (resolved #44)</li>
+                    <li>Fixed Ctrl+V not pasting text copied from the editor (resolved #43)</li>
+                    <li>Fixed pasting text over an identical selection removing syntax highlighting.</li>
                 </ul>
             </description>
         </release>
