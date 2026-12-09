@@ -1,3 +1,8 @@
+1.1.7 -> 1.1.8
+
+- Fixed parser crash on lines containing only comment markers (resolved #44)
+- Fixed '@' inside string or character literals being treated as a comment (resolved #44)
+
 1.1.6 -> 1.1.7
 
 - Fixed startup crash with atlantafx-base 2.1.0 (Tab class conflicting with javafx.scene.control.Tab)

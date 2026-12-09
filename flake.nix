@@ -35,7 +35,7 @@
           in
           maven.buildMavenPackage {
             pname = "jArmEmu";
-            version = "1.1.7";
+            version = "1.1.8";
 
             src = self;
 
